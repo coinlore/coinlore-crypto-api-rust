@@ -1,0 +1,31 @@
+[package]
+name = "coinlore-crypto-api"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Free cryptocurrency API for Rust. Live crypto prices, historical OHLCV, market data, technical analysis and forecasts. No API key required."
+license = "MIT"
+authors = ["CoinLore"]
+homepage = "https://www.coinlore.com/cryptocurrency-data-api"
+repository = "https://github.com/coinlore/coinlore-crypto-api-rust"
+documentation = "https://docs.rs/coinlore-crypto-api"
+readme = "README.md"
+keywords = ["crypto", "cryptocurrency", "bitcoin", "api", "coinlore"]
+categories = ["api-bindings", "finance", "cryptography::cryptocurrencies", "web-programming::http-client"]
+include = ["src/**/*.rs", "examples/**/*.rs", "README.md", "CHANGELOG.md", "LICENSE", "Cargo.toml"]
+
+[features]
+default = ["rustls"]
+# TLS through rustls (default), or the platform's TLS library.
+rustls = ["reqwest/rustls"]
+native-tls = ["reqwest/native-tls"]
+
+[dependencies]
+reqwest = { version = "0.13", default-features = false, features = ["http2", "system-proxy"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["time"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+wiremock = "0.6"
